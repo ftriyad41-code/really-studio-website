@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Really Studio - Professional Photography Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        input, textarea, select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #222;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .navbar-logo:hover {
+            color: #ffc107;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            transition: color 0.3s;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: #ffc107;
+        }
+
+        .btn-booking {
+            background-color: #007bff;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            color: white;
+        }
+
+        .btn-booking:hover {
+            background-color: #0056b3;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ffc107;
+            color: #222;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #ffb300;
+            transform: scale(1.05);
+        }
+
+        /* Features */
+        .features {
+            margin-bottom: 3rem;
+        }
+
+        .features h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: #222;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background-color: #6c757d;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        /* Gallery */
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .gallery-intro {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gallery-info {
+            padding: 1.5rem;
+        }
+
+        .gallery-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-info p {
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* About */
+        .about {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .about-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-section {
+            margin-bottom: 2rem;
+        }
+
+        .about-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .about-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .member-avatar {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            color: #999;
+            margin-bottom: 0;
+        }
+
+        .why-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .why-list li {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        /* Services */
+        .services {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .services-intro {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 1rem;
+        }
+
+        .service-btn {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .service-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Contact */
+        .contact {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h2,
+        .contact-form h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            min-width: 40px;
+        }
+
+        .info-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            color: #666;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            background-color: #007bff;
+            color: white;
+            width: 100%;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Booking */
+        .booking {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .booking h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .booking-intro {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .booking-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .booking-form {
+            width: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #222;
+            color: white;
+            padding: 3rem 0 0;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #ffc107;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #ffc107;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin: 0.5rem 0;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ffc107;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            background-color: #111;
+            text-align: center;
+            padding: 1rem 20px;
+            border-top: 1px solid #444;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: #222;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                gap: 0;
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-link {
+                display: block;
+                padding: 1rem;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="navbar-logo">📸 Really Studio</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#" class="nav-link" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('gallery')">Gallery</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('about')">About</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('services')">Services</a></li>
+                <li><a href="#" class="nav-link" onclick="showPage('contact')">Contact</a></li>
+                <li><button class="btn-booking" onclick="showPage('booking')">Booking</button></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Welcome to Really Studio</h1>
+                    <p>Capture Your Best Moments with Professional Photography</p>
+                    <button class="cta-button" onclick="showPage('booking')">Book Now</button>
+                </div>
+            </section>
+
+            <section class="features">
+                <h2>Why Choose Really Studio?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📷</div>
+                        <h3>Professional Quality</h3>
+                        <p>State-of-the-art equipment and experienced photographers</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>Creative Vision</h3>
+                        <p>Unique artistic approach to every photo session</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Quick Turnaround</h3>
+                        <p>Fast editing and delivery of your photos</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Affordable Rates</h3>
+                        <p>Competitive pricing for all types of sessions</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <h2>Ready to Book Your Session?</h2>
+                <p>Contact us today to schedule your photography session</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary" onclick="showPage('booking')">Book Now</button>
+                    <button class="btn-secondary" onclick="showPage('contact')">Get in Touch</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Gallery Page -->
+        <div id="gallery" class="page">
+            <div class="gallery">
+                <h1>Our Gallery</h1>
+                <p class="gallery-intro">Explore our collection of stunning photography work</p>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <div class="about">
+                <div class="about-hero">
+                    <h1>About Really Studio</h1>
+                </div>
+
+                <div class="about-content">
+                    <section class="about-section">
+                        <h2>Our Story</h2>
+                        <p>
+                            Really Studio was founded with a passion for capturing life's most precious moments.
+                            With over 10 years of experience in professional photography, we have built a reputation
+                            for delivering exceptional quality and creative excellence.
+                        </p>
+                    </section>
+
+                    <section class="about-section">
+                        <h2>Our Mission</h2>
+                        <p>
+                            Our mission is to provide world-class photography services that exceed our clients'
+                            expectations. We believe every moment is special and deserves to be captured beautifully.
+                        </p>
+                    </section>
+
+                    <section class="about-section">
+                        <h2>Our Team</h2>
+                        <div class="team-grid">
+                            <div class="team-member">
+                                <div class="member-avatar">👨‍🎨</div>
+                                <h3>John Doe</h3>
+                                <p>Lead Photographer</p>
+                            </div>
+                            <div class="team-member">
+                                <div class="member-avatar">👩‍🎨</div>
+                                <h3>Jane Smith</h3>
+                                <p>Creative Director</p>
+                            </div>
+                            <div class="team-member">
+                                <div class="member-avatar">👨‍💼</div>
+                                <h3>Mike Johnson</h3>
+                                <p>Photo Editor</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="about-section">
+                        <h2>Why Choose Us?</h2>
+                        <ul class="why-list">
+                            <li>✓ 10+ years of professional experience</li>
+                            <li>✓ State-of-the-art photography equipment</li>
+                            <li>✓ Creative and innovative approach</li>
+                            <li>✓ Fast turnaround on edited photos</li>
+                            <li>✓ Competitive and transparent pricing</li>
+                            <li>✓ Excellent customer service</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services" class="page">
+            <div class="services">
+                <h1>Our Services</h1>
+                <p class="services-intro">Professional Photography Services Tailored to Your Needs</p>
+                <div class="services-grid" id="servicesGrid"></div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <div class="contact">
+                <h1>Contact Us</h1>
+                <p class="contact-intro">Get in touch with Really Studio</p>
+
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h2>Contact Information</h2>
+                        <div class="info-item">
+                            <div class="info-icon">📧</div>
+                            <div>
+                                <h3>Email</h3>
+                                <p>info@reallystudio.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📱</div>
+                            <div>
+                                <h3>Phone</h3>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div>
+                                <h3>Address</h3>
+                                <p>123 Photography Lane<br/>City, State 12345</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">⏰</div>
+                            <div>
+                                <h3>Hours</h3>
+                                <p>Monday - Friday: 9AM - 6PM<br/>Saturday: 10AM - 4PM<br/>Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                        <h2>Send us a Message</h2>
+                        <div class="success-message" id="contactSuccess">✓ Message sent successfully!</div>
+                        <div class="form-group">
+                            <label for="contactName">Name *</label>
+                            <input type="text" id="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email *</label>
+                            <input type="email" id="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Phone</label>
+                            <input type="tel" id="contactPhone">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject *</label>
+                            <input type="text" id="contactSubject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Page -->
+        <div id="booking" class="page">
+            <div class="booking">
+                <h1>Book Your Session</h1>
+                <p class="booking-intro">Schedule your photography session with Really Studio</p>
+
+                <div class="booking-container">
+                    <form class="booking-form" onsubmit="handleBookingSubmit(event)">
+                        <div class="success-message" id="bookingSuccess">✓ Booking request submitted! We'll contact you soon.</div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingName">Full Name *</label>
+                                <input type="text" id="bookingName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingEmail">Email *</label>
+                                <input type="email" id="bookingEmail" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingPhone">Phone Number *</label>
+                                <input type="tel" id="bookingPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingService">Service Type *</label>
+                                <select id="bookingService" required>
+                                    <option value="">Select a service</option>
+                                    <option value="Wedding Photography">Wedding Photography</option>
+                                    <option value="Portrait Sessions">Portrait Sessions</option>
+                                    <option value="Family Photography">Family Photography</option>
+                                    <option value="Event Photography">Event Photography</option>
+                                    <option value="Product Photography">Product Photography</option>
+                                    <option value="Landscape Photography">Landscape Photography</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bookingDate">Preferred Date *</label>
+                                <input type="date" id="bookingDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="bookingTime">Preferred Time *</label>
+                                <input type="time" id="bookingTime" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingLocation">Session Location *</label>
+                            <input type="text" id="bookingLocation" placeholder="Where would you like the session?" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookingNotes">Additional Notes</label>
+                            <textarea id="bookingNotes" rows="4" placeholder="Tell us about your vision..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Submit Booking Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>📸 Really Studio</h3>
+                <p>Professional Photography Services</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('gallery')">Gallery</a></li>
+                    <li><a href="#" onclick="showPage('services')">Services</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact Info</h4>
+                <p>📧 info@reallystudio.com</p>
+                <p>📱 +1 (555) 123-4567</p>
+                <p>📍 123 Photography Lane, City, State</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Really Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Gallery Data
+        const galleryPhotos = [
+            { id: 1, title: 'Wedding Day', category: 'Wedding', image: '💒' },
+            { id: 2, title: 'Portrait Session', category: 'Portrait', image: '👤' },
+            { id: 3, title: 'Family Time', category: 'Family', image: '👨‍👩‍👧' },
+            { id: 4, title: 'Nature Shot', category: 'Nature', image: '🌿' },
+            { id: 5, title: 'Event Coverage', category: 'Event', image: '🎉' },
+            { id: 6, title: 'Product Photography', category: 'Product', image: '📦' },
+            { id: 7, title: 'Travel Photography', category: 'Travel', image: '✈️' },
+            { id: 8, title: 'Landscape', category: 'Landscape', image: '🏔️' },
+            { id: 9, title: 'Urban Photography', category: 'Urban', image: '🏢' }
+        ];
+
+        // Services Data
+        const services = [
+            {
+                id: 1,
+                icon: '💒',
+                title: 'Wedding Photography',
+                description: 'Capture your special day with professional wedding photography',
+                price: '$1,500 - $3,000'
+            },
+            {
+                id: 2,
+                icon: '👤',
+                title: 'Portrait Sessions',
+                description: 'Professional portrait photography for individuals and families',
+                price: '$200 - $500'
+            },
+            {
+                id: 3,
+                icon: '👨‍👩‍👧',
+                title: 'Family Photography',
+                description: 'Beautiful family photos to cherish forever',
+                price: '$300 - $600'
+            },
+            {
+                id: 4,
+                icon: '🎉',
+                title: 'Event Photography',
+                description: 'Professional coverage of corporate events and celebrations',
+                price: '$800 - $2,000'
+            },
+            {
+                id: 5,
+                icon: '📦',
+                title: 'Product Photography',
+                description: 'High-quality product photos for e-commerce and marketing',
+                price: '$400 - $1,000'
+            },
+            {
+                id: 6,
+                icon: '🏔️',
+                title: 'Landscape Photography',
+                description: 'Stunning landscape and nature photography',
+                price: '$250 - $500'
+            }
+        ];
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', function() {
+            renderGallery();
+            renderServices();
+            setupHamburger();
+        });
+
+        // Show Page Function
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            // Close hamburger menu
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Render Gallery
+        function renderGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryGrid.innerHTML = galleryPhotos.map(photo => `
+                <div class="gallery-item">
+                    <div class="gallery-image">${photo.image}</div>
+                    <div class="gallery-info">
+                        <h3>${photo.title}</h3>
+                        <p>${photo.category}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Services
+        function renderServices() {
+            const servicesGrid = document.getElementById('servicesGrid');
+            servicesGrid.innerHTML = services.map(service => `
+                <div class="service-card">
+                    <div class="service-icon">${service.icon}</div>
+                    <h3>${service.title}</h3>
+                    <p>${service.description}</p>
+                    <div class="service-price">${service.price}</div>
+                    <button class="service-btn">Learn More</button>
+                </div>
+            `).join('');
+        }
+
+        // Setup Hamburger Menu
+        function setupHamburger() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+        }
+
+        // Handle Contact Form Submit
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            console.log('Contact Form:', { name, email, subject, message });
+            
+            // Clear form
+            event.target.reset();
+            
+            // Show success message
+            const successMsg = document.getElementById('contactSuccess');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle Booking Form Submit
+        function handleBookingSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('bookingName').value;
+            const email = document.getElementById('bookingEmail').value;
+            const phone = document.getElementById('bookingPhone').value;
+            const service = document.getElementById('bookingService').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const location = document.getElementById('bookingLocation').value;
+            const notes = document.getElementById('bookingNotes').value;
+            
+            console.log('Booking Form:', { name, email, phone, service, date, time, location, notes });
+            
+            // Clear form
+            event.target.reset();
+            
+            // Show success message
+            const successMsg = document.getElementById('bookingSuccess');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
